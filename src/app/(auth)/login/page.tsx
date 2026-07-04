@@ -13,10 +13,19 @@ function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
   const callbackUrl = params.get("callbackUrl");
+  // NextAuth redirects auth failures here as /login?error=<code>.
+  const rawError = params.get("error");
+  const authError = rawError && rawError !== "undefined" ? rawError : null;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    authError
+      ? authError === "Configuration"
+        ? "Sign-in method not available. Please use email and password."
+        : "Sign-in failed. Please try again."
+      : null,
+  );
   const [loading, setLoading] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {

@@ -33,7 +33,9 @@ export const googleEnabled = Boolean(
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt" },
-  pages: { signIn: "/login" },
+  // Auth failures land on /login with ?error=… instead of the bare
+  // /api/auth/error dead-end page.
+  pages: { signIn: "/login", error: "/login" },
   providers: [
     ...(googleEnabled
       ? [

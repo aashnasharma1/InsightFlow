@@ -1,16 +1,33 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getProviders, signIn } from "next-auth/react";
+import { signIn } from "next-auth/react";
 
-/** "Continue with Google" — divider + button. Rendered only when configured. */
+/**
+ * "Continue with Google" — divider + button.
+ *
+ * Renders ONLY when the Google provider is actually registered (i.e.
+ * GOOGLE_CLIENT_ID/SECRET are set). Clicking a Google button with no
+ * provider configured sends NextAuth to /api/auth/error ("Server error —
+ * problem with the server configuration"), so the button checks the public
+ * provider list first and stays hidden otherwise.
+ */
 export function GoogleButton() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    getProviders()
-      .then((providers) => setEnabled(Boolean(providers?.google)))
-      .catch(() => setEnabled(false));
+    let cancelled = false;
+    fetch("/api/auth/providers")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((providers) => {
+        if (!cancelled && providers?.google) setEnabled(true);
+      })
+      .catch(() => {
+        /* provider list unavailable — keep the button hidden */
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   if (!enabled) return null;
