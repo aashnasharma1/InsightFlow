@@ -7,6 +7,7 @@ import { getSummary } from "@/lib/services/analytics.service";
 export async function GET() {
   const session = await auth();
   if (!session) return fail("Unauthorized", 401);
+  if (session.user.role !== "ADMIN") return fail("Forbidden", 403);
 
   try {
     const summary = await getSummary();

@@ -1,9 +1,15 @@
 import Link from "next/link";
 
+import { auth } from "@/lib/auth";
 import { FeedbackForm } from "@/components/feedback-form/FeedbackForm";
 
-/** Public feedback submission page (route: /feedback). */
-export default function FeedbackPage() {
+/**
+ * Feedback submission page (route: /feedback). Gated to authenticated users
+ * by proxy.ts; the session is read here to prefill contact fields.
+ */
+export default async function FeedbackPage() {
+  const session = await auth();
+
   return (
     <div className="relative isolate min-h-screen overflow-hidden bg-gray-50 dark:bg-gray-950">
       <div
@@ -20,12 +26,22 @@ export default function FeedbackPage() {
       </div>
 
       <main className="mx-auto w-full max-w-2xl px-4 py-16 sm:py-24">
-        <Link
-          href="/"
-          className="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
-        >
-          &larr; Back to home
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link
+            href="/"
+            className="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
+          >
+            &larr; Back to home
+          </Link>
+          {session?.user && (
+            <span className="text-sm text-gray-500 dark:text-gray-400">
+              Signed in as{" "}
+              <span className="font-medium text-gray-900 dark:text-white">
+                {session.user.name ?? session.user.email}
+              </span>
+            </span>
+          )}
+        </div>
         <header className="mt-6 mb-10">
           <h1 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
             Share your feedback
@@ -35,7 +51,10 @@ export default function FeedbackPage() {
             less than a minute.
           </p>
         </header>
-        <FeedbackForm />
+        <FeedbackForm
+          defaultName={session?.user?.name ?? undefined}
+          defaultEmail={session?.user?.email ?? undefined}
+        />
       </main>
     </div>
   );

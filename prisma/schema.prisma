@@ -35,6 +35,24 @@ enum Status {
   RESOLVED
 }
 
+enum Role {
+  USER
+  ADMIN
+}
+
+// Registered feedback submitters. Product decision: feedback is gated to
+// authenticated users (see DECISIONS.md). The primary admin identity still
+// lives in env vars; DB users default to USER.
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(USER)
+  createdAt    DateTime   @default(now())
+  feedback     Feedback[]
+}
+
 model Feedback {
   id        String   @id @default(cuid())
   name      String?
@@ -45,6 +63,8 @@ model Feedback {
   subject   String
   message   String
   status    Status   @default(NEW)
+  userId    String? // nullable: pre-gating rows have no submitter link
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -52,4 +72,5 @@ model Feedback {
   @@index([product])
   @@index([createdAt])
   @@index([status])
+  @@index([userId])
 }

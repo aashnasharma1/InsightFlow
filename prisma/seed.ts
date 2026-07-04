@@ -1,4 +1,5 @@
 import { PrismaClient, Product, Category, Status } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
@@ -42,6 +43,18 @@ function pick<T>(arr: T[]): T {
 }
 
 async function main() {
+  // Demo user for evaluators (documented in README).
+  await prisma.user.upsert({
+    where: { email: "demo@acowale.test" },
+    update: {},
+    create: {
+      name: "Demo User",
+      email: "demo@acowale.test",
+      passwordHash: bcrypt.hashSync("demo1234", 10),
+    },
+  });
+  console.log("Demo user ready: demo@acowale.test / demo1234");
+
   const now = Date.now();
   const rows = Array.from({ length: 50 }, () => {
     const category = pick(CATEGORIES);

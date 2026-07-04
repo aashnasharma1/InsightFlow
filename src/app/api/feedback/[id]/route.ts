@@ -14,6 +14,7 @@ export async function PATCH(
 ) {
   const session = await auth();
   if (!session) return fail("Unauthorized", 401);
+  if (session.user.role !== "ADMIN") return fail("Forbidden", 403);
 
   try {
     const { id } = await params;

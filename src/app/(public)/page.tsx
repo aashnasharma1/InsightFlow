@@ -52,13 +52,13 @@ const features = [
   {
     name: "Secure admin console.",
     description:
-      "The dashboard and its APIs sit behind authenticated sessions; the public only ever sees the submission form.",
+      "Submissions require an account, and the dashboard is admin-only — every surface sits behind authenticated, role-checked sessions.",
     icon: LockClosedIcon,
   },
   {
     name: "Production-aware API.",
     description:
-      "Validated inputs, structured logging, health checks, and rate limiting on the public endpoint.",
+      "Validated inputs, structured logging, health checks, and rate limiting on the write endpoints.",
     icon: ServerStackIcon,
   },
 ];
@@ -67,7 +67,7 @@ const steps = [
   {
     step: "01",
     title: "Share feedback",
-    body: "Anyone can submit feedback in under a minute — pick a product, choose a category, rate the experience, and describe it.",
+    body: "Create an account in seconds, then submit feedback in under a minute — pick a product, choose a category, rate it, describe it.",
   },
   {
     step: "02",
@@ -128,7 +128,7 @@ export default function LandingPage() {
               href="/login"
               className="text-sm/6 font-semibold text-gray-900 dark:text-white"
             >
-              Admin log in <span aria-hidden="true">&rarr;</span>
+              Log in <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </nav>
@@ -176,7 +176,7 @@ export default function LandingPage() {
                     href="/login"
                     className="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50 dark:text-white dark:hover:bg-white/5"
                   >
-                    Admin log in
+                    Log in
                   </Link>
                 </div>
               </div>

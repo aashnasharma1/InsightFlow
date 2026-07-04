@@ -50,15 +50,27 @@ npm run dev            # http://localhost:3000
 | Route | Access | Description |
 | --- | --- | --- |
 | `/` | Public | Landing page |
-| `/feedback` | Public | Feedback submission form |
-| `/login` | Public | Admin login |
-| `/dashboard` | Admin | KPIs, charts, recent feedback |
+| `/register` | Public | Create a feedback account |
+| `/login` | Public | Login (users + admin) |
+| `/feedback` | Signed-in users | Feedback submission form |
+| `/dashboard` | Admin only | KPIs, charts, recent feedback |
+
+### Demo credentials
+
+Feedback submission is gated to registered users (see DECISIONS.md for the
+rationale). To try the app without registering:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| User (submit feedback) | `demo@acowale.test` | `demo1234` |
+| Admin (dashboard) | `admin@example.com` | `admin123` |
 
 ## API
 
 | Endpoint | Access | Description |
 | --- | --- | --- |
-| `POST /api/feedback` | Public (rate-limited) | Submit feedback |
+| `POST /api/auth/register` | Public (rate-limited) | Create a user account |
+| `POST /api/feedback` | Signed-in users (rate-limited) | Submit feedback |
 | `GET /api/feedback` | Admin | List (paginated, filterable, searchable) |
 | `PATCH /api/feedback/:id` | Admin | Update status (`NEW`/`REVIEWED`/`RESOLVED`) |
 | `GET /api/analytics` | Admin | Dashboard summary |

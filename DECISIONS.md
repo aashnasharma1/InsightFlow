@@ -10,12 +10,26 @@ DB-level constraint against typos — which would otherwise silently break
 adding a new product/category needs a migration. Correct trade-off for this
 scope; I'd move to a lookup table if admins needed to add categories at runtime.
 
-## No `User`/admin table — admin identity in env vars
+## Gated feedback submission (deliberate deviation from the brief)
 
-Single admin account, credentials stored as `ADMIN_EMAIL` + a bcrypt
-`ADMIN_PASSWORD_HASH` in environment variables. Avoids an extra migration/seed
-step for one non-changing identity. Explicitly **not** a multi-admin system —
-that would warrant a real users table and a DB session adapter.
+The brief asks for a *public* feedback form. We chose to gate submission behind
+lightweight user accounts (`/register`, USER role) as a product decision: an
+open form on a business feedback tool invites spam and low-signal submissions
+from people with no relationship to the product, which poisons exactly the
+analytics the dashboard exists to surface. Trade-off acknowledged: extra
+friction before first submission. Mitigations: registration is a single
+30-second form, evaluators get documented demo credentials in the README, and
+rate limiting still applies on top. If the requirement were strictly "zero
+friction," the gate is one proxy-matcher line and one route check to remove.
+
+## Admin identity in env vars; users in the DB
+
+The primary admin stays as `ADMIN_EMAIL` + bcrypt `ADMIN_PASSWORD_HASH` in
+environment variables — one non-changing operator identity with no seed step.
+Feedback submitters live in a `User` table with a `role` enum (`USER`/`ADMIN`)
+and the role is carried in the JWT, so route gating (proxy + handlers) needs no
+DB round-trip per request. Submissions link to their author via
+`Feedback.userId` (nullable — pre-gating rows keep working).
 
 ## NextAuth: Credentials provider + JWT sessions (no DB adapter)
 

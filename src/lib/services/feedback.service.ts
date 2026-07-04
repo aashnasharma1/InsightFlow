@@ -19,7 +19,7 @@ function normalizeContact(input: FeedbackInput) {
   };
 }
 
-export async function createFeedback(input: FeedbackInput) {
+export async function createFeedback(input: FeedbackInput, userId?: string) {
   const { name, email } = normalizeContact(input);
 
   return prisma.feedback.create({
@@ -31,6 +31,7 @@ export async function createFeedback(input: FeedbackInput) {
       rating: input.rating ?? null,
       subject: input.subject,
       message: input.message,
+      userId: userId ?? null,
     },
   });
 }

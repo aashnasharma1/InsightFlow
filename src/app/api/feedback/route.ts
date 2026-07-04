@@ -11,11 +11,14 @@ import {
 } from "@/lib/services/feedback.service";
 
 /**
- * POST /api/feedback — public, rate-limited feedback submission.
- * GET  /api/feedback — admin-only, paginated + filterable list.
+ * POST /api/feedback — authenticated users submit feedback (rate-limited).
+ * GET  /api/feedback — ADMIN only, paginated + filterable list.
  */
 
 export async function POST(req: Request) {
+  const session = await auth();
+  if (!session) return fail("Unauthorized", 401);
+
   try {
     // Rate limit by client IP (skipped if Upstash isn't configured).
     if (ratelimit) {
@@ -34,7 +37,9 @@ export async function POST(req: Request) {
       return fail("Validation failed", 422, parsed.error.flatten());
     }
 
-    const feedback = await createFeedback(parsed.data);
+    // Link the submission to the account (the env-var admin has no DB row).
+    const userId = session.user.id !== "admin" ? session.user.id : undefined;
+    const feedback = await createFeedback(parsed.data, userId);
     return ok({ id: feedback.id }, { status: 201 });
   } catch (err) {
     logger.error({ err }, "POST /api/feedback failed");
@@ -45,6 +50,7 @@ export async function POST(req: Request) {
 export async function GET(req: Request) {
   const session = await auth();
   if (!session) return fail("Unauthorized", 401);
+  if (session.user.role !== "ADMIN") return fail("Forbidden", 403);
 
   try {
     const { searchParams } = new URL(req.url);

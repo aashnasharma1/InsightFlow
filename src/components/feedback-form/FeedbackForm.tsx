@@ -17,11 +17,18 @@ import {
 } from "@/lib/validations/feedback.schema";
 
 /**
- * Public feedback submission form. Uses the shared Zod schema via zodResolver
- * so client validation matches the server exactly. Rating is an interactive
- * star control (optional — same field semantics as before, nicer input).
+ * Feedback submission form (authenticated users). Uses the shared Zod schema
+ * via zodResolver so client validation matches the server exactly. Rating is
+ * an interactive star control. Contact fields prefill from the session but
+ * stay editable (and optional).
  */
-export function FeedbackForm() {
+export function FeedbackForm({
+  defaultName,
+  defaultEmail,
+}: {
+  defaultName?: string;
+  defaultEmail?: string;
+}) {
   const [submitted, setSubmitted] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [hoverRating, setHoverRating] = useState<number | null>(null);
@@ -35,6 +42,7 @@ export function FeedbackForm() {
     formState: { errors, isSubmitting },
   } = useForm<FeedbackFormValues, unknown, FeedbackInput>({
     resolver: zodResolver(feedbackSchema),
+    defaultValues: { name: defaultName ?? "", email: defaultEmail ?? "" },
   });
 
   const rating = watch("rating");
