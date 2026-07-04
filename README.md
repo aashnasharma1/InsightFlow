@@ -1,0 +1,89 @@
+# Customer Feedback Management Platform
+
+A lightweight portal where public users submit feedback (bugs, feature requests, complaints, suggestions) and admins analyze trends through a protected dashboard.
+
+## Tech Stack
+
+- **Next.js 16** (App Router) + **TypeScript**
+- **Tailwind CSS** (+ shadcn/ui primitives)
+- **PostgreSQL** + **Prisma ORM**
+- **NextAuth** (Credentials provider, JWT sessions) for admin auth
+- **React Hook Form** + **Zod** (shared client/server validation)
+- **Recharts** for analytics charts
+- **pino** structured logging
+- **Upstash Redis** rate limiting
+- **Vitest** for unit tests
+
+## Getting Started
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment
+cp .env.example .env
+#   - set DATABASE_URL (Neon or local Postgres)
+#   - generate NEXTAUTH_SECRET:  openssl rand -base64 32
+#   - generate ADMIN_PASSWORD_HASH:
+#       node -e "console.log(require('bcryptjs').hashSync('yourpassword', 10))"
+
+# 3. Set up the database
+npm run db:push        # or: npm run db:migrate
+
+# 4. Run
+npm run dev            # http://localhost:3000
+```
+
+## Scripts
+
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | `prisma generate` + production build |
+| `npm run test` | Run unit tests (Vitest) |
+| `npm run db:push` | Push Prisma schema to the DB |
+| `npm run db:migrate` | Create/apply a migration |
+| `npm run db:studio` | Open Prisma Studio |
+
+## Routes
+
+| Route | Access | Description |
+| --- | --- | --- |
+| `/` | Public | Feedback submission form |
+| `/login` | Public | Admin login |
+| `/dashboard` | Admin | KPIs, charts, recent feedback |
+
+## API
+
+| Endpoint | Access | Description |
+| --- | --- | --- |
+| `POST /api/feedback` | Public (rate-limited) | Submit feedback |
+| `GET /api/feedback` | Admin | List (paginated, filterable, searchable) |
+| `PATCH /api/feedback/:id` | Admin | Update status (`NEW`/`REVIEWED`/`RESOLVED`) |
+| `GET /api/analytics` | Admin | Dashboard summary |
+| `GET /api/health` | Public | Liveness probe → `{ "status": "ok" }` |
+| `/api/auth/[...nextauth]` | Public | NextAuth handlers |
+
+## Project Structure
+
+```
+src/
+├── app/            # pages + API route handlers
+├── components/     # feedback-form, dashboard, charts, ui
+├── lib/            # prisma, auth, env, logger, rate-limit, validations, services
+├── middleware.ts   # protects /dashboard + admin API
+└── types/
+prisma/schema.prisma
+tests/              # Vitest unit tests for the service layer
+```
+
+Business logic lives in `lib/services/*` (unit-tested directly); route handlers stay thin.
+
+## Deployment
+
+- **App:** Vercel
+- **Database:** Neon PostgreSQL
+
+Set all variables from `.env.example` in the Vercel project settings.
+
+See [DECISIONS.md](./DECISIONS.md) for engineering trade-offs.

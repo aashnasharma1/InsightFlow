@@ -1,0 +1,55 @@
+// Prisma schema for the Customer Feedback Management Platform.
+// product/category/status are enums (DB-level constraint against typos that
+// would otherwise silently break groupBy aggregations). See DECISIONS.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Product {
+  WEBSITE
+  MOBILE_APP
+  CRM
+  ANALYTICS_DASHBOARD
+  API_PLATFORM
+  OTHER
+}
+
+enum Category {
+  BUG_REPORT
+  FEATURE_REQUEST
+  COMPLAINT
+  PRODUCT_FEEDBACK
+  SUPPORT_REQUEST
+  SUGGESTION
+}
+
+enum Status {
+  NEW
+  REVIEWED
+  RESOLVED
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?
+  product   Product
+  category  Category
+  rating    Int? // optional, 1-5 (enforced in app-layer validation)
+  subject   String
+  message   String
+  status    Status   @default(NEW)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@index([product])
+  @@index([createdAt])
+  @@index([status])
+}
