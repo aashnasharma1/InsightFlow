@@ -43,13 +43,13 @@ export default function RegisterPage() {
       return;
     }
 
-    // Sign the new user straight in and land them on the feedback form.
+    // Sign the new user straight in, then verify their email via OTP.
     const login = await signIn("credentials", {
       email: values.email,
       password: values.password,
       redirect: false,
     });
-    router.push(login?.error ? "/login" : "/feedback");
+    router.push(login?.error ? "/login" : "/verify-email");
   }
 
   return (

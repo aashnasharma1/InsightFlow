@@ -35,6 +35,11 @@ const envSchema = z.object({
   GOOGLE_CLIENT_ID: optionalString(z.string().min(1)),
   GOOGLE_CLIENT_SECRET: optionalString(z.string().min(1)),
 
+  // OTP verification emails (optional — without a key, codes are logged to the
+  // server console so the flow remains testable in local dev).
+  RESEND_API_KEY: optionalString(z.string().min(1)),
+  EMAIL_FROM: optionalString(z.string().min(1)),
+
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),

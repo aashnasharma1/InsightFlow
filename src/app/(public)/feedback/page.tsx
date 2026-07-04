@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { auth } from "@/lib/auth";
+import { isEmailVerified } from "@/lib/services/otp.service";
 import { FeedbackForm } from "@/components/feedback-form/FeedbackForm";
 import { SignOutButton } from "@/components/dashboard/SignOutButton";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -11,6 +13,11 @@ import { ThemeToggle } from "@/components/theme/ThemeToggle";
  */
 export default async function FeedbackPage() {
   const session = await auth();
+
+  // proxy.ts guarantees a session here; unverified accounts go verify first.
+  if (session && !(await isEmailVerified(session.user.id))) {
+    redirect("/verify-email");
+  }
 
   return (
     <div className="relative isolate min-h-screen overflow-hidden bg-gray-50 dark:bg-gray-950">
@@ -27,7 +34,7 @@ export default async function FeedbackPage() {
         />
       </div>
 
-      <main className="mx-auto w-full max-w-2xl px-4 py-16 sm:py-24">
+      <main className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="flex items-center justify-between">
           <Link
             href="/"

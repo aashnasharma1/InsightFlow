@@ -5,8 +5,10 @@ import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import {
   PRODUCTS,
   CATEGORIES,
+  STATUSES,
   PRODUCT_LABELS,
   CATEGORY_LABELS,
+  STATUS_LABELS,
 } from "@/lib/validations/feedback.schema";
 
 /**
@@ -17,6 +19,7 @@ export interface FeedbackFilterValues {
   search?: string;
   category?: string;
   product?: string;
+  status?: string;
   rating?: number;
   dateFrom?: string;
   dateTo?: string;
@@ -57,6 +60,20 @@ export function FeedbackFilters({
         {CATEGORIES.map((c) => (
           <option key={c} value={c}>
             {CATEGORY_LABELS[c]}
+          </option>
+        ))}
+      </select>
+
+      <select
+        className="input"
+        aria-label="Filter by status"
+        value={value.status ?? ""}
+        onChange={(e) => set({ status: e.target.value || undefined })}
+      >
+        <option value="">All statuses</option>
+        {STATUSES.map((st) => (
+          <option key={st} value={st}>
+            {STATUS_LABELS[st]}
           </option>
         ))}
       </select>

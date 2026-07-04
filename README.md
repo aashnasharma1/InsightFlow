@@ -52,17 +52,20 @@ npm run dev            # http://localhost:3000
 | `/` | Public | Landing page |
 | `/register` | Public | Create a feedback account |
 | `/login` | Public | Login (users + admin) |
+| `/verify-email` | Signed-in users | OTP email verification |
 | `/feedback` | Signed-in users | Feedback submission form |
 | `/dashboard` | Admin only | KPIs, charts, recent feedback |
 
 ### Demo credentials
 
 Feedback submission is gated to registered users (see DECISIONS.md for the
-rationale). To try the app without registering:
+rationale), and new accounts verify their email with a 6-digit OTP before
+submitting. Without `RESEND_API_KEY` set, the code is printed in the server
+log instead of emailed (local-dev fallback). To try the app without registering:
 
 | Role | Email | Password |
 | --- | --- | --- |
-| User (submit feedback) | `demo@acowale.test` | `demo1234` |
+| User (submit feedback, pre-verified) | `demo@acowale.test` | `demo1234` |
 | Admin (dashboard) | `admin@example.com` | `admin123` |
 
 ## API
@@ -70,7 +73,9 @@ rationale). To try the app without registering:
 | Endpoint | Access | Description |
 | --- | --- | --- |
 | `POST /api/auth/register` | Public (rate-limited) | Create a user account |
-| `POST /api/feedback` | Signed-in users (rate-limited) | Submit feedback |
+| `POST /api/auth/verify-email` | Signed-in users | Confirm the emailed 6-digit code |
+| `POST /api/auth/resend-otp` | Signed-in users (rate-limited) | Re-send the verification code |
+| `POST /api/feedback` | Verified users (rate-limited) | Submit feedback |
 | `GET /api/feedback` | Admin | List (paginated, filterable, searchable) |
 | `PATCH /api/feedback/:id` | Admin | Update status (`NEW`/`REVIEWED`/`RESOLVED`) |
 | `GET /api/analytics` | Admin | Dashboard summary |
@@ -113,8 +118,8 @@ GitHub Actions workflows live in `.github/workflows/`.
 
 - `ci.yml` runs on pull requests and pushes to `main`/`master`.
 - `deploy.yml` runs on pushes to `main`/`master` and can also be started manually from GitHub Actions.
-- Both workflows install dependencies, run linting, run tests, and build the Next.js app.
-- Deployment uses Vercel production deploys.
+- CI installs dependencies, runs linting, runs tests, and builds the Next.js app.
+- Deployment uses Vercel production deploys and is skipped until the required GitHub Actions secrets are configured.
 
 Add these GitHub Actions repository secrets before using deployment:
 
@@ -132,5 +137,7 @@ Add these GitHub Actions repository secrets before using deployment:
 | `GOOGLE_CLIENT_SECRET` | Optional Google OAuth secret |
 | `UPSTASH_REDIS_REST_URL` | Optional rate limit Redis URL |
 | `UPSTASH_REDIS_REST_TOKEN` | Optional rate limit Redis token |
+| `RESEND_API_KEY` | Optional — sends OTP verification emails (logged to console when unset) |
+| `EMAIL_FROM` | Optional verified sender for OTP emails |
 
 See [DECISIONS.md](./DECISIONS.md) for engineering trade-offs.

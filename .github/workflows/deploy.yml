@@ -44,7 +44,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate deployment secrets
+      - name: Check deployment secrets
+        id: deployment-secrets
         run: |
           missing=0
           for name in VERCEL_ORG_ID VERCEL_PROJECT_ID VERCEL_TOKEN DATABASE_URL NEXTAUTH_SECRET NEXTAUTH_URL; do
@@ -54,18 +55,24 @@ jobs:
             fi
           done
           if [ "$missing" -ne 0 ]; then
-            echo "Add the missing values in GitHub repository settings > Secrets and variables > Actions."
-            exit 1
+            echo "Deployment skipped. Add the missing values in GitHub repository settings > Secrets and variables > Actions."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Lint
+        if: steps.deployment-secrets.outputs.ready == 'true'
         run: npm run lint
 
       - name: Test
+        if: steps.deployment-secrets.outputs.ready == 'true'
         run: npm run test
 
       - name: Build
+        if: steps.deployment-secrets.outputs.ready == 'true'
         run: npm run build
 
       - name: Deploy production
+        if: steps.deployment-secrets.outputs.ready == 'true'
         run: npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"

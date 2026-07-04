@@ -46,11 +46,13 @@ async function main() {
   // Demo user for evaluators (documented in README).
   await prisma.user.upsert({
     where: { email: "demo@acowale.test" },
-    update: {},
+    update: { emailVerified: new Date() },
     create: {
       name: "Demo User",
       email: "demo@acowale.test",
       passwordHash: bcrypt.hashSync("demo1234", 10),
+      // Pre-verified so evaluators skip the OTP wall (documented in README).
+      emailVerified: new Date(),
     },
   });
   console.log("Demo user ready: demo@acowale.test / demo1234");

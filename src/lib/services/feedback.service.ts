@@ -48,6 +48,7 @@ export interface ListFeedbackParams {
   limit?: number;
   category?: string;
   product?: string;
+  status?: string;
   rating?: number;
   search?: string;
   dateFrom?: Date;
@@ -62,6 +63,7 @@ export async function listFeedback(params: ListFeedbackParams) {
 
   if (params.category) where.category = params.category as never;
   if (params.product) where.product = params.product as never;
+  if (params.status) where.status = params.status as never;
   if (params.rating) where.rating = params.rating;
 
   if (params.dateFrom || params.dateTo) {

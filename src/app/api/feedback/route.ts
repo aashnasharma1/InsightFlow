@@ -9,6 +9,7 @@ import {
   createFeedback,
   listFeedback,
 } from "@/lib/services/feedback.service";
+import { isEmailVerified } from "@/lib/services/otp.service";
 
 /**
  * POST /api/feedback — authenticated users submit feedback (rate-limited).
@@ -18,6 +19,9 @@ import {
 export async function POST(req: Request) {
   const session = await auth();
   if (!session) return fail("Unauthorized", 401);
+  if (!(await isEmailVerified(session.user.id))) {
+    return fail("Please verify your email before submitting feedback.", 403);
+  }
 
   try {
     // Rate limit by client IP (skipped if Upstash isn't configured).
@@ -71,6 +75,7 @@ export async function GET(req: Request) {
       limit: num(searchParams.get("limit")),
       category: searchParams.get("category") ?? undefined,
       product: searchParams.get("product") ?? undefined,
+      status: searchParams.get("status") ?? undefined,
       rating: num(searchParams.get("rating")),
       search: searchParams.get("search") ?? undefined,
       dateFrom: searchParams.get("dateFrom")

@@ -27,6 +27,13 @@ export const CATEGORIES = [
 
 export const STATUSES = ["NEW", "REVIEWED", "RESOLVED"] as const;
 
+/** Display labels for statuses (enum values stay stable in the DB/API). */
+export const STATUS_LABELS: Record<(typeof STATUSES)[number], string> = {
+  NEW: "Pending",
+  REVIEWED: "In Progress",
+  RESOLVED: "Resolved",
+};
+
 /** Human-readable labels for the enum values, for use in UI dropdowns/tables. */
 export const PRODUCT_LABELS: Record<(typeof PRODUCTS)[number], string> = {
   WEBSITE: "Website",

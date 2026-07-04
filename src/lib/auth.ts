@@ -76,10 +76,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user, account }) {
       // Google sign-in: upsert the DB user so OAuth accounts get an id + role.
       if (account?.provider === "google" && user?.email) {
+        // Google has already verified ownership of the email address.
         const dbUser = await prisma.user.upsert({
           where: { email: user.email },
-          update: { name: user.name ?? undefined },
-          create: { name: user.name ?? user.email, email: user.email },
+          update: { name: user.name ?? undefined, emailVerified: new Date() },
+          create: {
+            name: user.name ?? user.email,
+            email: user.email,
+            emailVerified: new Date(),
+          },
         });
         token.id = dbUser.id;
         token.role = dbUser.role;

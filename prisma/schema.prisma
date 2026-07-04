@@ -49,6 +49,12 @@ model User {
   email        String     @unique
   passwordHash String? // null for OAuth-only accounts (Google)
   role         Role       @default(USER)
+  // Email verification: unverified users cannot submit feedback.
+  // Google accounts are verified on first sign-in (Google owns the email).
+  emailVerified DateTime?
+  otpHash       String? // bcrypt hash of the active 6-digit code
+  otpExpiresAt  DateTime? // codes live 10 minutes
+  otpAttempts   Int       @default(0) // wrong guesses; locked at 5 until resend
   createdAt    DateTime   @default(now())
   feedback     Feedback[]
 }

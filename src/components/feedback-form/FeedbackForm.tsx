@@ -173,7 +173,7 @@ export function FeedbackForm({
           </select>
         </Field>
 
-        <div className="sm:col-span-2">
+        <div>
           <Field
             label="How was your experience?"
             error={errors.rating?.message}
@@ -218,7 +218,7 @@ export function FeedbackForm({
           </Field>
         </div>
 
-        <div className="sm:col-span-2">
+        <div>
           <Field label="Subject" error={errors.subject?.message}>
             <input
               className="input"
@@ -233,7 +233,7 @@ export function FeedbackForm({
           <Field label="Feedback message" error={errors.message?.message}>
             <textarea
               className="input resize-y"
-              rows={5}
+              rows={4}
               placeholder="Tell us what happened, what you'd like to see, or what we could do better…"
               {...register("message")}
             />

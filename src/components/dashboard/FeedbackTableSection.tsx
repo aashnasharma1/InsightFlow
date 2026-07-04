@@ -8,6 +8,7 @@ import {
   PRODUCT_LABELS,
   CATEGORY_LABELS,
   STATUSES,
+  STATUS_LABELS,
 } from "@/lib/validations/feedback.schema";
 import {
   FeedbackFilters,
@@ -41,6 +42,7 @@ export function FeedbackTableSection({
     params.set("limit", "10");
     if (filters.search) params.set("search", filters.search);
     if (filters.category) params.set("category", filters.category);
+    if (filters.status) params.set("status", filters.status);
     if (globalFilters.product) params.set("product", globalFilters.product);
     if (filters.rating) params.set("rating", String(filters.rating));
     if (globalFilters.dateFrom) params.set("dateFrom", globalFilters.dateFrom);
@@ -157,7 +159,7 @@ export function FeedbackTableSection({
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s}>
-                          {s}
+                          {STATUS_LABELS[s]}
                         </option>
                       ))}
                     </select>

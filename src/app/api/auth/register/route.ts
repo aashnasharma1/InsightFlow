@@ -6,6 +6,7 @@ import { ok, fail } from "@/lib/api-response";
 import { logger } from "@/lib/logger";
 import { ratelimit } from "@/lib/rate-limit";
 import { registerSchema } from "@/lib/validations/auth.schema";
+import { issueOtp } from "@/lib/services/otp.service";
 
 /**
  * POST /api/auth/register — public account creation for feedback submitters.
@@ -42,6 +43,14 @@ export async function POST(req: Request) {
         passwordHash: await bcrypt.hash(password, 10),
       },
     });
+
+    // Send the email-verification OTP. Account creation still succeeds if the
+    // send fails — the user can hit "resend" from /verify-email.
+    try {
+      await issueOtp(user.id);
+    } catch (err) {
+      logger.error({ err }, "OTP send failed during registration");
+    }
 
     return ok({ id: user.id }, { status: 201 });
   } catch (err) {
