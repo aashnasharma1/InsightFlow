@@ -68,14 +68,22 @@ npm run dev            # http://localhost:3000
 
 ```
 src/
-├── app/            # pages + API route handlers
-├── components/     # feedback-form, dashboard, charts, ui
-├── lib/            # prisma, auth, env, logger, rate-limit, validations, services
-├── middleware.ts   # protects /dashboard + admin API
+├── app/
+│   ├── (public)/        # public feedback form (route: /)
+│   ├── (admin)/         # grouped admin surface + shared layout
+│   │   ├── dashboard/   # route: /dashboard
+│   │   └── login/       # route: /login
+│   └── api/             # route handlers (the HTTP backend)
+├── components/          # feedback-form, dashboard, charts, ui
+├── lib/                 # prisma, auth, env, logger, rate-limit, validations, services
+├── proxy.ts             # protects /dashboard + admin API (Next 16 middleware)
 └── types/
 prisma/schema.prisma
-tests/              # Vitest unit tests for the service layer
+tests/                   # Vitest unit tests for the service layer
 ```
+
+Route groups `(public)` / `(admin)` organize the admin section under its own
+layout without changing URLs — `/`, `/dashboard`, `/login` are unaffected.
 
 Business logic lives in `lib/services/*` (unit-tested directly); route handlers stay thin.
 
