@@ -4,7 +4,9 @@ import { useState, Suspense } from "react";
 import Link from "next/link";
 import { signIn, getSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { LockClosedIcon } from "@heroicons/react/24/outline";
+
+import { AuthShell } from "@/components/auth/AuthShell";
+import { GoogleButton } from "@/components/auth/GoogleButton";
 
 /** Shared login for users and admins (route: /login). */
 function LoginForm() {
@@ -90,32 +92,26 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-col px-4 py-16 sm:py-24">
-      <div className="mb-8 text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-500/10">
-          <LockClosedIcon className="size-6 text-indigo-600 dark:text-indigo-400" />
-        </span>
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
-          Welcome back
-        </h1>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          Log in to share feedback — admins land on the dashboard.
-        </p>
-      </div>
-      <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5 sm:p-8 dark:bg-white/5 dark:ring-white/10">
+    <AuthShell
+      title="Sign in to your account"
+      subtitle={
+        <>
+          Not a member?{" "}
+          <Link
+            href="/register"
+            className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+          >
+            Create an account
+          </Link>
+        </>
+      }
+    >
+      <div>
         <Suspense>
           <LoginForm />
         </Suspense>
+        <GoogleButton />
       </div>
-      <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
-        New here?{" "}
-        <Link
-          href="/register"
-          className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400"
-        >
-          Create an account
-        </Link>
-      </p>
-    </main>
+    </AuthShell>
   );
 }

@@ -21,7 +21,11 @@ import {
  * Client component so it can hold filter state and refetch; the dashboard page
  * server-renders everything else (KPIs, charts).
  */
-export function FeedbackTableSection() {
+export function FeedbackTableSection({
+  globalFilters = {},
+}: {
+  globalFilters?: Pick<FeedbackFilterValues, "product" | "dateFrom" | "dateTo">;
+}) {
   const [filters, setFilters] = useState<FeedbackFilterValues>({});
   const [page, setPage] = useState(1);
   const [data, setData] = useState<PaginatedFeedback | null>(null);
@@ -37,10 +41,10 @@ export function FeedbackTableSection() {
     params.set("limit", "10");
     if (filters.search) params.set("search", filters.search);
     if (filters.category) params.set("category", filters.category);
-    if (filters.product) params.set("product", filters.product);
+    if (globalFilters.product) params.set("product", globalFilters.product);
     if (filters.rating) params.set("rating", String(filters.rating));
-    if (filters.dateFrom) params.set("dateFrom", filters.dateFrom);
-    if (filters.dateTo) params.set("dateTo", filters.dateTo);
+    if (globalFilters.dateFrom) params.set("dateFrom", globalFilters.dateFrom);
+    if (globalFilters.dateTo) params.set("dateTo", globalFilters.dateTo);
 
     try {
       const res = await fetch(`/api/feedback?${params.toString()}`);
@@ -52,7 +56,7 @@ export function FeedbackTableSection() {
     } finally {
       setLoading(false);
     }
-  }, [filters, page]);
+  }, [filters, globalFilters, page]);
 
   // Debounce so typing in the search box doesn't fire a request per keystroke.
   useEffect(() => {
@@ -93,7 +97,7 @@ export function FeedbackTableSection() {
         Recent Feedback
       </h2>
 
-      <FeedbackFilters value={filters} onChange={updateFilters} />
+      <FeedbackFilters value={filters} onChange={updateFilters} compact />
 
       {error && (
         <p className="rounded-md bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-600/10 dark:bg-red-500/10 dark:text-red-400 dark:ring-red-500/20">

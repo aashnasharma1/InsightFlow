@@ -11,8 +11,15 @@ import type {
  * functions are what the unit tests exercise directly.
  */
 
-/** Normalize optional empty-string contact fields to null before persisting. */
+/** Normalize contact fields before persisting. */
 function normalizeContact(input: FeedbackInput) {
+  if (input.isAnonymous) {
+    return {
+      name: "Anonymous User",
+      email: null,
+    };
+  }
+
   return {
     name: input.name?.trim() || null,
     email: input.email?.trim() || null,

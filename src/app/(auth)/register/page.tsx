@@ -4,10 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UserPlusIcon } from "@heroicons/react/24/outline";
 
+import { AuthShell } from "@/components/auth/AuthShell";
+import { GoogleButton } from "@/components/auth/GoogleButton";
+import { PasswordStrength } from "@/components/auth/PasswordStrength";
 import {
   registerSchema,
   type RegisterInput,
@@ -21,8 +23,10 @@ export default function RegisterPage() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<RegisterInput>({ resolver: zodResolver(registerSchema) });
+  const password = useWatch({ control, name: "password" }) ?? "";
 
   async function onSubmit(values: RegisterInput) {
     setServerError(null);
@@ -49,20 +53,21 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-col px-4 py-12 sm:py-20">
-      <div className="mb-8 text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-500/10">
-          <UserPlusIcon className="size-6 text-indigo-600 dark:text-indigo-400" />
-        </span>
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
-          Create your account
-        </h1>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          Sign up to share feedback with the team.
-        </p>
-      </div>
-
-      <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5 sm:p-8 dark:bg-white/5 dark:ring-white/10">
+    <AuthShell
+      title="Create your account"
+      subtitle={
+        <>
+          Already have an account?{" "}
+          <Link
+            href="/login"
+            className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
+          >
+            Sign in
+          </Link>
+        </>
+      }
+    >
+      <div>
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
           {serverError && (
             <p className="rounded-md bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-600/10 dark:bg-red-500/10 dark:text-red-400 dark:ring-red-500/20">
@@ -100,6 +105,7 @@ export default function RegisterPage() {
               autoComplete="new-password"
               {...register("password")}
             />
+            <PasswordStrength password={password} />
             {errors.password && (
               <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{errors.password.message}</p>
             )}
@@ -113,14 +119,8 @@ export default function RegisterPage() {
             {isSubmitting ? "Creating account…" : "Create account"}
           </button>
         </form>
+        <GoogleButton />
       </div>
-
-      <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
-        Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">
-          Log in
-        </Link>
-      </p>
-    </main>
+    </AuthShell>
   );
 }

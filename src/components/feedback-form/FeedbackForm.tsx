@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { StarIcon, CheckCircleIcon } from "@heroicons/react/24/solid";
-import { StarIcon as StarOutlineIcon } from "@heroicons/react/24/outline";
+import {
+  EyeSlashIcon,
+  StarIcon as StarOutlineIcon,
+} from "@heroicons/react/24/outline";
 
 import {
   feedbackSchema,
@@ -19,8 +22,8 @@ import {
 /**
  * Feedback submission form (authenticated users). Uses the shared Zod schema
  * via zodResolver so client validation matches the server exactly. Rating is
- * an interactive star control. Contact fields prefill from the session but
- * stay editable (and optional).
+ * an interactive star control. Contact fields prefill from the session; email
+ * stays read-only and identity can be hidden with the anonymous toggle.
  */
 export function FeedbackForm({
   defaultName,
@@ -38,14 +41,19 @@ export function FeedbackForm({
     handleSubmit,
     reset,
     setValue,
-    watch,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<FeedbackFormValues, unknown, FeedbackInput>({
     resolver: zodResolver(feedbackSchema),
-    defaultValues: { name: defaultName ?? "", email: defaultEmail ?? "" },
+    defaultValues: {
+      isAnonymous: false,
+      name: defaultName ?? "",
+      email: defaultEmail ?? "",
+    },
   });
 
-  const rating = watch("rating");
+  const rating = useWatch({ control, name: "rating" });
+  const isAnonymous = useWatch({ control, name: "isAnonymous" });
   const ratingValue = typeof rating === "number" ? rating : undefined;
 
   async function onSubmit(values: FeedbackInput) {
@@ -62,7 +70,11 @@ export function FeedbackForm({
       return;
     }
 
-    reset();
+    reset({
+      isAnonymous: false,
+      name: defaultName ?? "",
+      email: defaultEmail ?? "",
+    });
     setSubmitted(true);
   }
 
@@ -99,20 +111,38 @@ export function FeedbackForm({
       )}
 
       <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
-        <Field label="Name" hint="Optional" error={errors.name?.message}>
-          <input
-            className="input"
-            type="text"
-            placeholder="Jane Doe"
-            {...register("name")}
-          />
+        <Field label="Name" error={errors.name?.message}>
+          <div className="space-y-3">
+            <input
+              className="input"
+              type="text"
+              placeholder="Jane Doe"
+              disabled={isAnonymous}
+              {...register("name")}
+            />
+            <label className="flex items-start gap-3 rounded-md bg-gray-50 p-3 text-sm text-gray-700 ring-1 ring-gray-200 dark:bg-white/5 dark:text-gray-300 dark:ring-white/10">
+              <input
+                type="checkbox"
+                className="mt-0.5 size-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600 dark:border-white/20 dark:bg-white/10"
+                {...register("isAnonymous")}
+              />
+              <span>
+                Submit anonymously
+                <span className="mt-0.5 flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+                  <EyeSlashIcon className="size-3.5" />
+                  Your name and email will not be revealed with this feedback.
+                </span>
+              </span>
+            </label>
+          </div>
         </Field>
 
-        <Field label="Email" hint="Optional" error={errors.email?.message}>
+        <Field label="Email" error={errors.email?.message}>
           <input
-            className="input"
+            className="input disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:disabled:bg-white/10 dark:disabled:text-gray-400"
             type="email"
             placeholder="jane@example.com"
+            disabled
             {...register("email")}
           />
         </Field>
@@ -146,7 +176,6 @@ export function FeedbackForm({
         <div className="sm:col-span-2">
           <Field
             label="How was your experience?"
-            hint="Optional"
             error={errors.rating?.message}
           >
             <div className="flex items-center gap-1" role="radiogroup" aria-label="Rating">
@@ -162,8 +191,7 @@ export function FeedbackForm({
                     onMouseEnter={() => setHoverRating(n)}
                     onMouseLeave={() => setHoverRating(null)}
                     onClick={() =>
-                      // Clicking the current rating clears it (rating is optional).
-                      setValue("rating", ratingValue === n ? undefined : n, {
+                      setValue("rating", n, {
                         shouldValidate: true,
                       })
                     }
@@ -179,11 +207,11 @@ export function FeedbackForm({
               })}
               {ratingValue ? (
                 <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
-                  {ratingValue}/5 · click again to clear
+                  {ratingValue}/5
                 </span>
               ) : (
                 <span className="ml-2 text-sm text-gray-400 dark:text-gray-500">
-                  No rating
+                  Required
                 </span>
               )}
             </div>
@@ -214,8 +242,10 @@ export function FeedbackForm({
       </div>
 
       <div className="mt-8 flex items-center justify-end gap-x-4 border-t border-gray-900/10 pt-6 dark:border-white/10">
-        <span className="text-xs text-gray-400 dark:text-gray-500">
-          We only use your email to follow up on this feedback.
+        <span className="text-xs text-gray-500 dark:text-gray-400">
+          {isAnonymous
+            ? "Anonymous feedback will be saved without your name or email."
+            : "Your email is used only if we need to follow up."}
         </span>
         <button
           type="submit"

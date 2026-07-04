@@ -37,9 +37,19 @@ export async function POST(req: Request) {
       return fail("Validation failed", 422, parsed.error.flatten());
     }
 
+    const feedbackInput = {
+      ...parsed.data,
+      name: parsed.data.isAnonymous
+        ? "Anonymous User"
+        : (session.user.name ?? session.user.email ?? parsed.data.name),
+      email: parsed.data.isAnonymous
+        ? ""
+        : (session.user.email ?? parsed.data.email),
+    };
+
     // Link the submission to the account (the env-var admin has no DB row).
     const userId = session.user.id !== "admin" ? session.user.id : undefined;
-    const feedback = await createFeedback(parsed.data, userId);
+    const feedback = await createFeedback(feedbackInput, userId);
     return ok({ id: feedback.id }, { status: 201 });
   } catch (err) {
     logger.error({ err }, "POST /api/feedback failed");

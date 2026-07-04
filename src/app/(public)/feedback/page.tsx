@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { auth } from "@/lib/auth";
 import { FeedbackForm } from "@/components/feedback-form/FeedbackForm";
+import { SignOutButton } from "@/components/dashboard/SignOutButton";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 /**
@@ -36,7 +37,7 @@ export default async function FeedbackPage() {
           </Link>
           <div className="flex items-center gap-3">
             {session?.user && (
-              <span className="text-sm text-gray-500 dark:text-gray-400">
+              <span className="hidden text-sm text-gray-500 sm:inline dark:text-gray-400">
                 Signed in as{" "}
                 <span className="font-medium text-gray-900 dark:text-white">
                   {session.user.name ?? session.user.email}
@@ -44,6 +45,7 @@ export default async function FeedbackPage() {
               </span>
             )}
             <ThemeToggle />
+            {session?.user && <SignOutButton />}
           </div>
         </div>
         <header className="mt-6 mb-10">

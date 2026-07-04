@@ -1,5 +1,6 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 
@@ -7,13 +8,16 @@ import { env } from "@/lib/env";
 import { prisma } from "@/lib/prisma";
 
 /**
- * NextAuth config — Credentials provider, JWT session strategy (no DB
- * session table).
+ * NextAuth config — JWT session strategy (no DB session table).
  *
- * Two kinds of identities:
- *  - Registered users (User table, role USER) — required to submit feedback.
- *  - The primary admin (ADMIN_EMAIL + ADMIN_PASSWORD_HASH in env, role ADMIN)
- *    — the dashboard/admin APIs check `role === "ADMIN"`.
+ * Identities:
+ *  - Registered users (User table, role USER) via Credentials or Google OAuth.
+ *    Google-only accounts have passwordHash = null and can't use the
+ *    credentials form.
+ *  - The primary admin (ADMIN_EMAIL + ADMIN_PASSWORD_HASH in env, role ADMIN).
+ *
+ * The Google provider is registered only when GOOGLE_CLIENT_ID/SECRET are set;
+ * the login/register UIs hide the button otherwise.
  *
  * The role is carried in the JWT so proxy.ts and route handlers can gate
  * without a DB round-trip per request.
@@ -23,10 +27,22 @@ const credentialsSchema = z.object({
   password: z.string().min(1),
 });
 
+export const googleEnabled = Boolean(
+  env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET,
+);
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
   providers: [
+    ...(googleEnabled
+      ? [
+          Google({
+            clientId: env.GOOGLE_CLIENT_ID,
+            clientSecret: env.GOOGLE_CLIENT_SECRET,
+          }),
+        ]
+      : []),
     Credentials({
       credentials: {
         email: { label: "Email", type: "email" },
@@ -45,9 +61,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return { id: "admin", email, name: "Admin", role: "ADMIN" as const };
         }
 
-        // Registered users.
+        // Registered users. OAuth-only accounts (no hash) can't use this form.
         const user = await prisma.user.findUnique({ where: { email } });
-        if (!user) return null;
+        if (!user?.passwordHash) return null;
 
         const valid = await bcrypt.compare(password, user.passwordHash);
         if (!valid) return null;
@@ -57,18 +73,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    jwt({ token, user }) {
-      // On sign-in, persist id + role into the token.
+    async jwt({ token, user, account }) {
+      // Google sign-in: upsert the DB user so OAuth accounts get an id + role.
+      if (account?.provider === "google" && user?.email) {
+        const dbUser = await prisma.user.upsert({
+          where: { email: user.email },
+          update: { name: user.name ?? undefined },
+          create: { name: user.name ?? user.email, email: user.email },
+        });
+        token.id = dbUser.id;
+        token.role = dbUser.role;
+        return token;
+      }
+      // Credentials sign-in.
       if (user) {
         token.id = user.id;
-        token.role = user.role;
+        token.role = user.role ?? "USER";
       }
       return token;
     },
     session({ session, token }) {
       if (session.user) {
-        session.user.id = token.id as string;
-        session.user.role = token.role as "USER" | "ADMIN";
+        session.user.id = (token.id as string) ?? "";
+        session.user.role = (token.role as "USER" | "ADMIN") ?? "USER";
       }
       return session;
     },

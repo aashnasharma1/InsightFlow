@@ -25,16 +25,18 @@ export interface FeedbackFilterValues {
 export function FeedbackFilters({
   value,
   onChange,
+  compact = false,
 }: {
   value: FeedbackFilterValues;
   onChange: (next: FeedbackFilterValues) => void;
+  compact?: boolean;
 }) {
   const set = (patch: Partial<FeedbackFilterValues>) =>
     onChange({ ...value, ...patch });
 
   return (
     <div className="grid grid-cols-2 gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-900/5 sm:grid-cols-3 lg:grid-cols-7 dark:bg-white/5 dark:ring-white/10">
-      <div className="relative col-span-2 sm:col-span-3 lg:col-span-2">
+      <div className={`relative col-span-2 sm:col-span-3 ${compact ? "lg:col-span-3" : "lg:col-span-2"}`}>
         <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400" />
         <input
           className="input pl-9"
@@ -59,19 +61,21 @@ export function FeedbackFilters({
         ))}
       </select>
 
-      <select
-        className="input"
-        aria-label="Filter by product"
-        value={value.product ?? ""}
-        onChange={(e) => set({ product: e.target.value || undefined })}
-      >
-        <option value="">All products</option>
-        {PRODUCTS.map((p) => (
-          <option key={p} value={p}>
-            {PRODUCT_LABELS[p]}
-          </option>
-        ))}
-      </select>
+      {!compact && (
+        <select
+          className="input"
+          aria-label="Filter by product"
+          value={value.product ?? ""}
+          onChange={(e) => set({ product: e.target.value || undefined })}
+        >
+          <option value="">All products</option>
+          {PRODUCTS.map((p) => (
+            <option key={p} value={p}>
+              {PRODUCT_LABELS[p]}
+            </option>
+          ))}
+        </select>
+      )}
 
       <select
         className="input"
@@ -89,23 +93,27 @@ export function FeedbackFilters({
         ))}
       </select>
 
-      <input
-        className="input"
-        type="date"
-        aria-label="From date"
-        title="From date"
-        value={value.dateFrom ?? ""}
-        onChange={(e) => set({ dateFrom: e.target.value || undefined })}
-      />
+      {!compact && (
+        <>
+          <input
+            className="input"
+            type="date"
+            aria-label="From date"
+            title="From date"
+            value={value.dateFrom ?? ""}
+            onChange={(e) => set({ dateFrom: e.target.value || undefined })}
+          />
 
-      <input
-        className="input"
-        type="date"
-        aria-label="To date"
-        title="To date"
-        value={value.dateTo ?? ""}
-        onChange={(e) => set({ dateTo: e.target.value || undefined })}
-      />
+          <input
+            className="input"
+            type="date"
+            aria-label="To date"
+            title="To date"
+            value={value.dateTo ?? ""}
+            onChange={(e) => set({ dateTo: e.target.value || undefined })}
+          />
+        </>
+      )}
     </div>
   );
 }

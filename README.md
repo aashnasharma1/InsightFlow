@@ -107,4 +107,30 @@ Business logic lives in `lib/services/*` (unit-tested directly); route handlers 
 
 Set all variables from `.env.example` in the Vercel project settings.
 
+## CI/CD
+
+GitHub Actions workflows live in `.github/workflows/`.
+
+- `ci.yml` runs on pull requests and pushes to `main`/`master`.
+- `deploy.yml` runs on pushes to `main`/`master` and can also be started manually from GitHub Actions.
+- Both workflows install dependencies, run linting, run tests, and build the Next.js app.
+- Deployment uses Vercel production deploys.
+
+Add these GitHub Actions repository secrets before using deployment:
+
+| Secret | Purpose |
+| --- | --- |
+| `VERCEL_ORG_ID` | Vercel team/user id |
+| `VERCEL_PROJECT_ID` | Vercel project id |
+| `VERCEL_TOKEN` | Vercel access token |
+| `DATABASE_URL` | Production Neon/Postgres URL |
+| `NEXTAUTH_SECRET` | Production auth secret |
+| `NEXTAUTH_URL` | Production site URL |
+| `ADMIN_EMAIL` | Admin login email |
+| `ADMIN_PASSWORD_HASH` | Escaped bcrypt hash for the admin password |
+| `GOOGLE_CLIENT_ID` | Optional Google OAuth client id |
+| `GOOGLE_CLIENT_SECRET` | Optional Google OAuth secret |
+| `UPSTASH_REDIS_REST_URL` | Optional rate limit Redis URL |
+| `UPSTASH_REDIS_REST_TOKEN` | Optional rate limit Redis token |
+
 See [DECISIONS.md](./DECISIONS.md) for engineering trade-offs.

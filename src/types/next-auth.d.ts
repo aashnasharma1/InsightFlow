@@ -3,7 +3,9 @@ import type { DefaultSession } from "next-auth";
 /** Module augmentation: carry id + role through user, session, and JWT. */
 declare module "next-auth" {
   interface User {
-    role: "USER" | "ADMIN";
+    // Optional: OAuth profile objects (Google) don't carry a role; the JWT
+    // callback resolves it from the DB.
+    role?: "USER" | "ADMIN";
   }
 
   interface Session {

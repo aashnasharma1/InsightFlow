@@ -46,31 +46,39 @@ export const CATEGORY_LABELS: Record<(typeof CATEGORIES)[number], string> = {
   SUGGESTION: "Suggestion",
 };
 
-export const feedbackSchema = z.object({
-  // Optional contact fields — empty string coerced to undefined so an unfilled
-  // input doesn't fail the email format check.
-  name: z.string().trim().max(120).optional().or(z.literal("")),
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email")
-    .optional()
-    .or(z.literal("")),
+export const feedbackSchema = z
+  .object({
+    isAnonymous: z.boolean().default(false),
+    name: z.string().trim().max(120).optional().or(z.literal("")),
+    email: z
+      .string()
+      .trim()
+      .email("Please enter a valid email")
+      .optional()
+      .or(z.literal("")),
 
-  product: z.enum(PRODUCTS, { message: "Please select a product" }),
-  category: z.enum(CATEGORIES, { message: "Please select a category" }),
+    product: z.enum(PRODUCTS, { message: "Please select a product" }),
+    category: z.enum(CATEGORIES, { message: "Please select a category" }),
 
-  // Optional rating; when present it must be an integer 1-5. The form emits a
-  // string (or "" for no rating), so preprocess "" -> undefined and coerce the
-  // rest to a number before validating.
-  rating: z.preprocess(
-    (v) => (v === "" || v == null ? undefined : Number(v)),
-    z.number().int().min(1).max(5).optional(),
-  ),
+    rating: z.preprocess(
+      (v) => (v === "" || v == null ? undefined : Number(v)),
+      z.number({
+        message: "Please select a rating",
+      }).int().min(1, "Please select a rating").max(5),
+    ),
 
-  subject: z.string().trim().min(1, "Subject is required").max(200),
-  message: z.string().trim().min(1, "Feedback message is required").max(5000),
-});
+    subject: z.string().trim().min(1, "Subject is required").max(200),
+    message: z.string().trim().min(1, "Feedback message is required").max(5000),
+  })
+  .superRefine((value, ctx) => {
+    if (!value.isAnonymous && !value.name?.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["name"],
+        message: "Name is required unless you submit anonymously",
+      });
+    }
+  });
 
 // Output type (post-validation) — what the API and services consume.
 export type FeedbackInput = z.infer<typeof feedbackSchema>;

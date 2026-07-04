@@ -27,6 +27,7 @@ export function KpiCards({ summary }: { summary: AnalyticsSummary }) {
     {
       label: "Average Rating",
       value: summary.averageRating != null ? `${summary.averageRating} / 5` : "—",
+      change: summary.averageRatingChange,
       icon: StarIcon,
     },
     {
@@ -54,12 +55,36 @@ export function KpiCards({ summary }: { summary: AnalyticsSummary }) {
             <p className="truncate text-sm text-gray-500 dark:text-gray-400">
               {c.label}
             </p>
-            <p className="mt-1 truncate text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
-              {c.value}
-            </p>
+            <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <p className="truncate text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
+                {c.value}
+              </p>
+              {"change" in c && (
+                <span className={ratingChangeClass(c.change)}>
+                  {formatRatingChange(c.change)}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       ))}
     </div>
   );
+}
+
+function formatRatingChange(change: number | null | undefined) {
+  if (change == null) return "0%";
+  if (change === 0) return "0%";
+  return `${change > 0 ? "+" : ""}${change}`;
+}
+
+function ratingChangeClass(change: number | null | undefined) {
+  const base = "text-xs font-medium";
+  if (change == null || change === 0) {
+    return `${base} text-gray-500 dark:text-gray-400`;
+  }
+  if (change < 0) {
+    return `${base} text-red-600 dark:text-red-400`;
+  }
+  return `${base} text-green-600 dark:text-green-400`;
 }

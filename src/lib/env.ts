@@ -31,6 +31,10 @@ const envSchema = z.object({
   UPSTASH_REDIS_REST_URL: optionalString(z.string().url()),
   UPSTASH_REDIS_REST_TOKEN: optionalString(z.string().min(1)),
 
+  // Google OAuth (optional — the Google sign-in button renders only when set).
+  GOOGLE_CLIENT_ID: optionalString(z.string().min(1)),
+  GOOGLE_CLIENT_SECRET: optionalString(z.string().min(1)),
+
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
