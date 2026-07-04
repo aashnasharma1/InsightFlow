@@ -49,7 +49,8 @@ npm run dev            # http://localhost:3000
 
 | Route | Access | Description |
 | --- | --- | --- |
-| `/` | Public | Feedback submission form |
+| `/` | Public | Landing page |
+| `/feedback` | Public | Feedback submission form |
 | `/login` | Public | Admin login |
 | `/dashboard` | Admin | KPIs, charts, recent feedback |
 

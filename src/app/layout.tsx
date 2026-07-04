@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Feedback Portal",
-  description: "Submit feedback about our products and services.",
+  title: "Acowale Feedback — Customer feedback that drives decisions",
+  description:
+    "Submit feedback about our products and services, and see how it shapes what we build next.",
 };
 
 export default function RootLayout({

@@ -12,7 +12,7 @@ import {
 
 import type { AnalyticsSummary } from "@/types";
 
-/** Optional/time-permitting: feedback count per day over the last 14 days. */
+/** Change-over-time → area with a 2px line, soft fill, recessive chrome. */
 export function DailyTrendChart({
   data,
 }: {
@@ -22,20 +22,38 @@ export function DailyTrendChart({
     <div className="h-72 w-full">
       <ResponsiveContainer>
         <AreaChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} />
+          <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
           <XAxis
             dataKey="date"
-            tick={{ fontSize: 11 }}
+            tick={{ fontSize: 11, fill: "var(--chart-muted)" }}
             tickFormatter={(d: string) => d.slice(5)}
+            axisLine={{ stroke: "var(--chart-axis)" }}
+            tickLine={false}
           />
-          <YAxis allowDecimals={false} />
-          <Tooltip />
+          <YAxis
+            allowDecimals={false}
+            tick={{ fontSize: 11, fill: "var(--chart-muted)" }}
+            axisLine={false}
+            tickLine={false}
+            width={32}
+          />
+          <Tooltip
+            contentStyle={{
+              backgroundColor: "var(--chart-surface)",
+              border: "1px solid var(--chart-grid)",
+              borderRadius: 8,
+              color: "var(--chart-ink)",
+              fontSize: 12,
+            }}
+            itemStyle={{ color: "var(--chart-ink)" }}
+          />
           <Area
             type="monotone"
             dataKey="count"
-            stroke="#4e79a7"
-            fill="#4e79a7"
-            fillOpacity={0.2}
+            stroke="var(--series-1)"
+            strokeWidth={2}
+            fill="var(--series-1)"
+            fillOpacity={0.15}
           />
         </AreaChart>
       </ResponsiveContainer>

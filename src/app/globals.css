@@ -3,6 +3,20 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Chart tokens — validated categorical palette (light), chrome inks.
+     Slots are assigned in fixed order; see components/charts/*. */
+  --chart-surface: #fcfcfb;
+  --chart-grid: #e1e0d9;
+  --chart-axis: #c3c2b7;
+  --chart-muted: #898781;
+  --chart-ink: #0b0b0b;
+  --series-1: #2a78d6;
+  --series-2: #1baf7a;
+  --series-3: #eda100;
+  --series-4: #008300;
+  --series-5: #4a3aa7;
+  --series-6: #e34948;
 }
 
 @theme inline {
@@ -16,19 +30,35 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+    /* Same hues re-stepped for the dark surface — selected, not auto-flipped. */
+    --chart-surface: #1a1a19;
+    --chart-grid: #2c2c2a;
+    --chart-axis: #383835;
+    --chart-muted: #898781;
+    --chart-ink: #ffffff;
+    --series-1: #3987e5;
+    --series-2: #199e70;
+    --series-3: #c98500;
+    --series-4: #008300;
+    --series-5: #9085e9;
+    --series-6: #e66767;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
-/* Shared form input styling — replace with shadcn/ui primitives as they land. */
+/* Shared form control styling, light + dark. */
 @layer components {
   .input {
-    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm
-      text-gray-900 outline-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900;
+    @apply block w-full rounded-md border-0 bg-white px-3 py-2 text-sm text-gray-900
+      shadow-xs ring-1 ring-inset ring-gray-300 placeholder:text-gray-400
+      focus:ring-2 focus:ring-inset focus:ring-indigo-600 focus:outline-none
+      dark:bg-white/5 dark:text-white dark:ring-white/10 dark:placeholder:text-gray-500
+      dark:focus:ring-indigo-500;
   }
 }

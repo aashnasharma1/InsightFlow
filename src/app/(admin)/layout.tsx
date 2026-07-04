@@ -18,14 +18,22 @@ export default async function AdminLayout({
   const session = await auth();
 
   return (
-    <div className="min-h-full">
-      <header className="border-b">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3">
-          <Link href="/dashboard" className="font-semibold">
-            Feedback Admin
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-gray-950/80">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+          <Link href="/dashboard" className="flex items-center gap-2">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
+              A
+            </span>
+            <span className="text-sm font-semibold text-gray-900 dark:text-white">
+              Feedback Admin
+            </span>
           </Link>
-          <nav className="flex items-center gap-4 text-sm text-gray-500">
-            <Link href="/" className="hover:text-gray-900">
+          <nav className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+            <Link
+              href="/"
+              className="hover:text-gray-900 dark:hover:text-white"
+            >
               ← Public site
             </Link>
             {session && <SignOutButton />}
