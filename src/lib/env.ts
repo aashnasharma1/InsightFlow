@@ -8,17 +8,28 @@ import { z } from "zod";
  * Upstash + NextAuth vars are optional so the app boots in local dev without
  * rate limiting / a real secret; they're required for the production build.
  */
+/**
+ * Wrap an optional env var so an empty string (a var declared in .env but left
+ * blank) is treated as "absent" rather than failing the inner validator.
+ */
+function optionalString<T extends z.ZodType>(schema: T) {
+  return z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    schema.optional(),
+  );
+}
+
 const envSchema = z.object({
   DATABASE_URL: z.string().url(),
 
-  NEXTAUTH_SECRET: z.string().min(1).optional(),
-  NEXTAUTH_URL: z.string().url().optional(),
+  NEXTAUTH_SECRET: optionalString(z.string().min(1)),
+  NEXTAUTH_URL: optionalString(z.string().url()),
 
-  ADMIN_EMAIL: z.string().email().optional(),
-  ADMIN_PASSWORD_HASH: z.string().min(1).optional(),
+  ADMIN_EMAIL: optionalString(z.string().email()),
+  ADMIN_PASSWORD_HASH: optionalString(z.string().min(1)),
 
-  UPSTASH_REDIS_REST_URL: z.string().url().optional(),
-  UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
+  UPSTASH_REDIS_REST_URL: optionalString(z.string().url()),
+  UPSTASH_REDIS_REST_TOKEN: optionalString(z.string().min(1)),
 
   NODE_ENV: z
     .enum(["development", "test", "production"])
