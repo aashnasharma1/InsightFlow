@@ -207,7 +207,7 @@ export default function LandingPage() {
             />
           </div>
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl py-32 sm:py-44 lg:py-52">
+            <div className="mx-auto max-w-2xl py-20 sm:py-24 lg:py-32">
               <div className="hidden sm:mb-8 sm:flex sm:justify-center">
                 <div className="relative rounded-full px-3 py-1 text-sm/6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20 dark:text-gray-400 dark:ring-white/10 dark:hover:ring-white/20">
                   Every submission shapes what we build next.{" "}
@@ -261,7 +261,7 @@ export default function LandingPage() {
         </div>
 
         {/* Feature section */}
-        <div id="features" className="mx-auto max-w-7xl scroll-mt-24 px-6 lg:px-8">
+        <div id="features" className="mx-auto max-w-7xl scroll-mt-24 pt-24 px-6 lg:px-8">
           <div className="mx-auto max-w-2xl sm:text-center">
             <h2 className="text-base/7 font-semibold text-indigo-600 dark:text-indigo-400">
               Everything you need

@@ -21,7 +21,7 @@ In-memory state assumes a long-lived process. Serverless breaks that. So the
 limiter has to live outside the process — we used Upstash Redis, where the
 counter survives across invocations because it isn't *in* an invocation.
 
-The generalizable practice, which costs about ten minutes per project: when
+The generalizable practice costs about ten minutes per project: when
 you pick a deployment target, write down the three assumptions it breaks.
 For serverless it's roughly:
 
@@ -34,7 +34,7 @@ For serverless it's roughly:
    endpoint instead of hitting Postgres directly.
 
 Then grep your dependencies against that list *before* the first deploy, not
-after the incident. It's the cheapest audit you'll ever run, and it converts
+after the incident. It's the cheapest audit you'll run, and it converts
 a class of production-only bugs into a code-review checkbox.
 
 The deeper point isn't about serverless. It's that the most dangerous
@@ -42,7 +42,10 @@ failures are the ones with no error message — features that silently no-op
 when an environmental assumption breaks. A missing env var that crashes at
 boot is a good failure (this project validates all env vars with Zod at
 startup for exactly that reason — loud and immediate). A rate limiter that
-silently stops limiting is a bad failure. When you design anything
+silently stops limiting is a bad failure. This bit us twice: pino's
+pretty-print transport spawns a worker thread that Next's bundler kills, so
+every log line vanished silently — we only noticed when an expected OTP
+code never appeared. When you design anything
 infrastructural, ask: *if the environment betrays me, do I find out?* If the
 answer is no, either make it fail loudly or move the state somewhere that
 can't betray you.

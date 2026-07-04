@@ -16,9 +16,11 @@ Vercel deployment. Around it: Tailwind CSS for styling speed, Prisma on
 PostgreSQL, NextAuth v5 with JWT sessions for auth, React Hook Form + Zod for
 forms (one schema validates on both client and server — the same file is
 imported by the form resolver and the route handler, so they can't drift),
-Recharts for the dashboard, pino for structured logs, and Upstash Redis for
-rate limiting. Every piece was chosen for the same reason: it removes a
-category of glue code I'd otherwise write by hand.
+Recharts for the dashboard, pino for structured logs, Upstash Redis for rate
+limiting, and Resend for the OTP verification emails — called through its
+plain HTTPS API rather than an SDK, because one `fetch` didn't justify a
+dependency. Every piece was chosen for the same reason: it removes a category
+of glue code I'd otherwise write by hand.
 
 ## 2. Why did you choose this database?
 

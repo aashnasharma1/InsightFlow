@@ -68,6 +68,32 @@ log instead of emailed (local-dev fallback). To try the app without registering:
 | User (submit feedback, pre-verified) | `demo@acowale.test` | `demo1234` |
 | Admin (dashboard) | `admin@example.com` | `admin123` |
 
+### Email verification (OTP)
+
+New accounts must verify their email before submitting feedback:
+
+1. Register → a 6-digit code is emailed (via [Resend](https://resend.com)) and
+   you land on `/verify-email`.
+2. Enter the code → verified → the feedback form unlocks.
+
+Security properties: codes are stored only as bcrypt hashes, expire after
+**10 minutes**, lock after **5 wrong attempts** (request a new code to reset),
+and resends are limited to one per minute per user plus an IP rate limit.
+Google sign-ins skip the OTP — Google has already verified the address.
+Unverified accounts are blocked at both the page (`/feedback` redirects to
+`/verify-email`) and the API (`POST /api/feedback` returns 403).
+
+Delivery setup:
+
+- Set `RESEND_API_KEY` in `.env` (free tier at resend.com). Restart the dev
+  server after changing env vars.
+- Optionally set `EMAIL_FROM` to a sender on a domain you've verified in
+  Resend. Without it, Resend's shared test sender is used, which **only
+  delivers to the email address that owns the Resend account** — fine for
+  local testing; verify a domain for real recipients.
+- With no `RESEND_API_KEY` at all, the code is logged to the server console
+  instead (local-dev fallback), so the flow stays fully testable offline.
+
 ## API
 
 | Endpoint | Access | Description |
