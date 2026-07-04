@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { auth } from "@/lib/auth";
 import { FeedbackForm } from "@/components/feedback-form/FeedbackForm";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 /**
  * Feedback submission page (route: /feedback). Gated to authenticated users
@@ -33,14 +34,17 @@ export default async function FeedbackPage() {
           >
             &larr; Back to home
           </Link>
-          {session?.user && (
-            <span className="text-sm text-gray-500 dark:text-gray-400">
-              Signed in as{" "}
-              <span className="font-medium text-gray-900 dark:text-white">
-                {session.user.name ?? session.user.email}
+          <div className="flex items-center gap-3">
+            {session?.user && (
+              <span className="text-sm text-gray-500 dark:text-gray-400">
+                Signed in as{" "}
+                <span className="font-medium text-gray-900 dark:text-white">
+                  {session.user.name ?? session.user.email}
+                </span>
               </span>
-            </span>
-          )}
+            )}
+            <ThemeToggle />
+          </div>
         </div>
         <header className="mt-6 mb-10">
           <h1 className="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">

@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { auth } from "@/lib/auth";
 import { SignOutButton } from "@/components/dashboard/SignOutButton";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 /**
  * Shared shell for the admin surface (dashboard, login, and any future admin
@@ -36,6 +37,7 @@ export default async function AdminLayout({
             >
               ← Public site
             </Link>
+            <ThemeToggle />
             {session && <SignOutButton />}
           </nav>
         </div>

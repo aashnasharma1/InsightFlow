@@ -13,6 +13,8 @@ import {
   StarIcon,
 } from "@heroicons/react/20/solid";
 
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+
 /**
  * Public landing page (route: /). Adapted from a Tailwind Plus marketing
  * template; sections trimmed to what this product truthfully offers. The
@@ -123,7 +125,8 @@ export default function LandingPage() {
               </a>
             ))}
           </div>
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+          <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end lg:gap-4">
+            <ThemeToggle />
             <Link
               href="/login"
               className="text-sm/6 font-semibold text-gray-900 dark:text-white"
@@ -148,6 +151,8 @@ export default function LandingPage() {
                   Acowale Feedback
                 </span>
               </Link>
+              <div className="flex items-center gap-2">
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
@@ -156,6 +161,7 @@ export default function LandingPage() {
                 <span className="sr-only">Close menu</span>
                 <XMarkIcon aria-hidden="true" className="size-6" />
               </button>
+              </div>
             </div>
             <div className="mt-6 flow-root">
               <div className="-my-6 divide-y divide-gray-500/10 dark:divide-gray-500/25">

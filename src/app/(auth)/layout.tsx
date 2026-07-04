@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+
 /** Minimal neutral shell for the shared auth pages (/login, /register). */
 export default function AuthLayout({
   children,
@@ -17,12 +19,15 @@ export default function AuthLayout({
             Acowale Feedback
           </span>
         </Link>
-        <Link
-          href="/"
-          className="text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-        >
-          ← Back to home
-        </Link>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Link
+            href="/"
+            className="text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+          >
+            ← Back to home
+          </Link>
+        </div>
       </header>
       {children}
     </div>
