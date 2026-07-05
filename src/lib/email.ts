@@ -11,11 +11,11 @@ export async function sendVerificationEmail(
   to: string,
   code: string,
 ): Promise<void> {
-  const subject = "Your Acowale Feedback verification code";
+  const subject = "Your InsightFlow verification code";
   const html = `
     <div style="font-family:system-ui,-apple-system,sans-serif;max-width:480px;margin:0 auto">
       <h2 style="color:#111">Verify your email</h2>
-      <p style="color:#444">Use this code to verify your Acowale Feedback account. It expires in 10 minutes.</p>
+      <p style="color:#444">Use this code to verify your InsightFlow account. It expires in 10 minutes.</p>
       <p style="font-size:32px;font-weight:700;letter-spacing:8px;color:#4f46e5">${code}</p>
       <p style="color:#888;font-size:13px">If you didn't create an account, you can ignore this email.</p>
     </div>`;
@@ -35,7 +35,7 @@ export async function sendVerificationEmail(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: env.EMAIL_FROM ?? "Acowale Feedback <onboarding@resend.dev>",
+      from: env.EMAIL_FROM ?? "InsightFlow <onboarding@resend.dev>",
       to,
       subject,
       html,

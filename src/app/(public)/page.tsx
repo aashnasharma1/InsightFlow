@@ -97,10 +97,10 @@ export default function LandingPage() {
           <div className="flex lg:flex-1">
             <Link href="/" className="-m-1.5 flex items-center gap-2 p-1.5">
               <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-                A
+                <span className="text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true"><polyline points="3 13.5 7.5 13.5 10 7 14.5 18 17 11.5 21 11.5" /></svg></span>
               </span>
               <span className="text-sm font-semibold text-gray-900 dark:text-white">
-                Acowale Feedback
+                InsightFlow
               </span>
             </Link>
           </div>
@@ -145,10 +145,10 @@ export default function LandingPage() {
             <div className="flex items-center justify-between">
               <Link href="/" className="-m-1.5 flex items-center gap-2 p-1.5">
                 <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-                  A
-                </span>
+                <span className="text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true"><polyline points="3 13.5 7.5 13.5 10 7 14.5 18 17 11.5 21 11.5" /></svg></span>
+              </span>
                 <span className="text-sm font-semibold text-gray-900 dark:text-white">
-                  Acowale Feedback
+                  InsightFlow
                 </span>
               </Link>
               <div className="flex items-center gap-2">
@@ -368,10 +368,10 @@ export default function LandingPage() {
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-2">
             <span className="flex size-7 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">
-              A
-            </span>
+                <span className="text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true"><polyline points="3 13.5 7.5 13.5 10 7 14.5 18 17 11.5 21 11.5" /></svg></span>
+              </span>
             <span className="text-sm text-gray-600 dark:text-gray-400">
-              Acowale CRM Machine Test — Customer Feedback Platform
+              InsightFlow — Customer Feedback Platform
             </span>
           </div>
           <div className="flex gap-x-6 text-sm text-gray-600 dark:text-gray-400">

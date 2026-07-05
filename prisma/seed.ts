@@ -45,17 +45,17 @@ function pick<T>(arr: T[]): T {
 async function main() {
   // Demo user for evaluators (documented in README).
   await prisma.user.upsert({
-    where: { email: "demo@acowale.test" },
+    where: { email: "demo@insightflow.test" },
     update: { emailVerified: new Date() },
     create: {
       name: "Demo User",
-      email: "demo@acowale.test",
+      email: "demo@insightflow.test",
       passwordHash: bcrypt.hashSync("demo1234", 10),
       // Pre-verified so evaluators skip the OTP wall (documented in README).
       emailVerified: new Date(),
     },
   });
-  console.log("Demo user ready: demo@acowale.test / demo1234");
+  console.log("Demo user ready: demo@insightflow.test / demo1234");
 
   const now = Date.now();
   const rows = Array.from({ length: 50 }, () => {

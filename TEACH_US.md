@@ -1,7 +1,7 @@
 # Teach us: make your rate limiter tell you the truth before launch
 
-Here's a habit I picked up on this project that I think would pay off at
-Acowale: **treat "works on my machine" infrastructure as guilty until proven
+Here's a habit from this project that I think pays off on any product
+team: **treat "works on my machine" infrastructure as guilty until proven
 guilty in the target runtime.**
 
 The concrete story. This app rate-limits its public write endpoint. The

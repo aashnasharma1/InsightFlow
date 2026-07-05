@@ -21,9 +21,7 @@ export function AuthShell({
         <div className="mx-auto w-full max-w-sm lg:w-96">
           <div className="flex items-start justify-between">
             <Link href="/" className="flex items-center gap-2">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-base font-bold text-white">
-                A
-              </span>
+              <span className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-base font-bold text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true"><polyline points="3 13.5 7.5 13.5 10 7 14.5 18 17 11.5 21 11.5" /></svg></span>
             </Link>
             <ThemeToggle />
           </div>

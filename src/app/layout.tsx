@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Acowale Feedback — Customer feedback that drives decisions",
+  title: "InsightFlow — Customer feedback that drives decisions",
   description:
     "Submit feedback about our products and services, and see how it shapes what we build next.",
 };

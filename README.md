@@ -1,4 +1,4 @@
-# Customer Feedback Management Platform
+# InsightFlow — Customer Feedback Management Platform
 
 A lightweight portal where public users submit feedback (bugs, feature requests, complaints, suggestions) and admins analyze trends through a protected dashboard.
 
@@ -65,7 +65,7 @@ log instead of emailed (local-dev fallback). To try the app without registering:
 
 | Role | Email | Password |
 | --- | --- | --- |
-| User (submit feedback, pre-verified) | `demo@acowale.test` | `demo1234` |
+| User (submit feedback, pre-verified) | `demo@insightflow.test` | `demo1234` |
 | Admin (dashboard) | `admin@example.com` | `admin123` |
 
 ### Email verification (OTP)

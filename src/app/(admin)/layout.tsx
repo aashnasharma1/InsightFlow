@@ -23,11 +23,9 @@ export default async function AdminLayout({
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-gray-950/80">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <Link href="/dashboard" className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-              A
-            </span>
+            <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true"><polyline points="3 13.5 7.5 13.5 10 7 14.5 18 17 11.5 21 11.5" /></svg></span>
             <span className="text-sm font-semibold text-gray-900 dark:text-white">
-              Feedback Admin
+              InsightFlow Admin
             </span>
           </Link>
           <nav className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
