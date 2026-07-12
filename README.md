@@ -24,6 +24,7 @@ npm install
 cp .env.example .env
 #   - set DATABASE_URL (Neon or local Postgres)
 #   - generate NEXTAUTH_SECRET:  openssl rand -base64 32
+#   - leave NEXTAUTH_URL unset (origin is auto-detected via trustHost)
 #   - generate ADMIN_PASSWORD_HASH:
 #       node -e "console.log(require('bcryptjs').hashSync('yourpassword', 10))"
 
@@ -156,7 +157,7 @@ Add these GitHub Actions repository secrets before using deployment:
 | `VERCEL_TOKEN` | Vercel access token |
 | `DATABASE_URL` | Production Neon/Postgres URL |
 | `NEXTAUTH_SECRET` | Production auth secret |
-| `NEXTAUTH_URL` | Production site URL |
+| `NEXTAUTH_URL` | Optional — leave unset; `trustHost` derives the origin from the request |
 | `ADMIN_EMAIL` | Admin login email |
 | `ADMIN_PASSWORD_HASH` | Escaped bcrypt hash for the admin password |
 | `GOOGLE_CLIENT_ID` | Optional Google OAuth client id |
