@@ -30,14 +30,14 @@ export function VerifyEmailForm() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code }),
     });
-    setLoading(false);
-
     if (!res.ok) {
+      setLoading(false);
       const body = await res.json().catch(() => null);
       setError(body?.message ?? "Verification failed. Please try again.");
       return;
     }
 
+    // Keep loading=true through the redirect so the button shows progress.
     router.push("/feedback");
     router.refresh();
   }

@@ -19,6 +19,7 @@ import {
 export default function RegisterPage() {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [redirecting, setRedirecting] = useState(false);
 
   const {
     register,
@@ -44,6 +45,8 @@ export default function RegisterPage() {
     }
 
     // Sign the new user straight in, then verify their email via OTP.
+    // redirecting keeps the button busy while the next page server-renders.
+    setRedirecting(true);
     const login = await signIn("credentials", {
       email: values.email,
       password: values.password,

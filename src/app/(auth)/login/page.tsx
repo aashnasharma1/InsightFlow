@@ -39,11 +39,13 @@ function LoginForm() {
       redirect: false,
     });
 
-    setLoading(false);
     if (res?.error) {
+      setLoading(false);
       setError("Invalid email or password.");
       return;
     }
+    // Deliberately keep loading=true: the button stays "Signing in…" while
+    // the destination page server-renders, so production shows progress.
 
     // Land by role when no explicit destination: admins → dashboard,
     // users → feedback form.
