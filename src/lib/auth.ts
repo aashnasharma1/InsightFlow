@@ -32,6 +32,11 @@ export const googleEnabled = Boolean(
 );
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  // Resolve redirect/callback origins from the incoming request host instead
+  // of a hardcoded NEXTAUTH_URL — otherwise sign-out from :3001 or production
+  // bounces to whatever origin .env happens to pin (e.g. localhost:3000).
+  // Safe here: Vercel and local dev both terminate the host header trustably.
+  trustHost: true,
   session: { strategy: "jwt" },
   // Auth failures land on /login with ?error=… instead of the bare
   // /api/auth/error dead-end page.

@@ -20,8 +20,10 @@ import {
 import type { FeedbackInput } from "@/lib/validations/feedback.schema";
 
 const base: FeedbackInput = {
+  isAnonymous: false,
   product: "WEBSITE",
   category: "BUG_REPORT",
+  rating: 4,
   subject: "Login issue",
   message: "Login button not working.",
 };
@@ -41,16 +43,17 @@ describe("createFeedback", () => {
     });
   });
 
-  it("defaults an omitted rating to null", async () => {
+  it("persists the rating and keeps isAnonymous out of the row", async () => {
     (prisma.feedback.create as ReturnType<typeof vi.fn>).mockResolvedValue({
       id: "1",
     });
 
     await createFeedback(base);
 
-    expect(prisma.feedback.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({ rating: null }),
-    });
+    const { data } = (prisma.feedback.create as ReturnType<typeof vi.fn>).mock
+      .calls[0][0];
+    expect(data.rating).toBe(4);
+    expect("isAnonymous" in data).toBe(false);
   });
 });
 

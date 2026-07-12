@@ -43,7 +43,7 @@ function pick<T>(arr: T[]): T {
 }
 
 async function main() {
-  // Demo user for evaluators (documented in README).
+  // Demo account for trying the app without registering (see README).
   await prisma.user.upsert({
     where: { email: "demo@insightflow.test" },
     update: { emailVerified: new Date() },
@@ -51,7 +51,7 @@ async function main() {
       name: "Demo User",
       email: "demo@insightflow.test",
       passwordHash: bcrypt.hashSync("demo1234", 10),
-      // Pre-verified so evaluators skip the OTP wall (documented in README).
+      // Pre-verified so the demo account skips the OTP wall.
       emailVerified: new Date(),
     },
   });

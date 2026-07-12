@@ -1,4 +1,4 @@
-# Teach us: make your rate limiter tell you the truth before launch
+# Engineering notes: make your rate limiter tell you the truth before launch
 
 Here's a habit from this project that I think pays off on any product
 team: **treat "works on my machine" infrastructure as guilty until proven
